@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="موقع شخصي احترافي - حيدر سعودي | مبرمج ومطور مواقع ويب من الجزائر">
+    <meta name="keywords" content="مبرمج، تطوير ويب، تصميم مواقع، HTML, CSS, JavaScript">
+    <title>حيدر سعودي - مبرمج ومطور مواقع</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Professional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --dark-bg: #0a0a0f;
+            --dark-bg-secondary: #111118;
+            --light-bg: #ffffff;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --shadow-strong: 0 16px 64px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        /* Professional Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .arabic-text {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .language-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .language-toggle:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .lang-option {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .lang-option.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-option:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            animation: gradientShift 12s ease infinite;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 70%),
+                linear-gradient(-45deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 70%);
+            animation: shimmer 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.8;
+            }
+            33% {
+                transform: scale(1.1) rotate(120deg);
+                opacity: 1;
+            }
+            66% {
+                transform: scale(0.9) rotate(240deg);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                transform: translateX(-100%) translateY(-100%);
+            }
+            50% {
+                transform: translateX(100%) translateY(100%);
+            }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: #b0b0c0;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5), 0 0 30px rgba(102, 126, 234, 0.8); }
+            100% { box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5); }
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-card {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+        }
+
+
+        .profile-image-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            animation: float 3s ease-in-out infinite;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 100%;
+            display: none;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* ===== About Section ===== */
+        .about {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #b0b0c0;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            line-height: 2;
+            color: #b0b0c0;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+            color: var(--primary-color);
+        }
+
+        .info-box {
+            background: rgba(102, 126, 234, 0.1);
+            border-right: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 5px;
+        }
+
+        /* ===== Services Section ===== */
+        .services {
+            padding: 5rem 2rem;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .services .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(30, 30, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2), 0 0 20px rgba(102, 126, 234, 0.5);
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #b0b0c0;
+            margin-bottom: 1.5rem;
+        }
+
+
+        /* ===== Portfolio Section ===== */
+        .portfolio {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-item {
+            background: rgba(30, 30, 50, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-content p {
+            color: #b0b0c0;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== Testimonials Section ===== */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .testimonials .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(30, 30, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .testimonial-content {
+            text-align: center;
+        }
+
+        .stars {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-content p {
+            color: #b0b0c0;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .client-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .client-info h4 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .client-info span {
+            color: #8888a0;
+            font-size: 0.9rem;
+        }
+
+        /* ===== Why Choose Me ===== */
+        .why-choose {
+            padding: 5rem 2rem;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .why-choose .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .why-card {
+            background: rgba(30, 30, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .why-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* ===== Skills Section ===== */
+        .skills {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-item {
+            background: rgba(30, 30, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-item h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            animation: fillProgress 1s ease-out forwards;
+        }
+
+        @keyframes fillProgress {
+            to {
+                width: 90%;
+            }
+        }
+
+        /* ===== Contact Section ===== */
+        .contact {
+            padding: 5rem 2rem;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .contact .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+        }
+
+        .contact-item div h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item div p {
+            color: #b0b0c0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(30, 30, 50, 0.8);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ===== Contact CTA Section ===== */
+        .contact-cta {
+            background: rgba(30, 30, 50, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .contact-cta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .contact-cta p {
+            color: #b0b0c0;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-cta .social-links {
+            justify-content: center;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #0a0a14;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 50%;
+            color: var(--primary-color);
+            transition: 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            color: #b0b0c0;
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(15, 15, 30, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+                text-align: center;
+                max-width: 300px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-content img {
+                height: 250px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .contact-item i {
+                margin-top: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .portfolio-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .portfolio-links a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .scroll-to-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero-content {
+                padding: 0 1rem;
+            }
+
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .about, .services, .portfolio, .testimonials, .why-choose, .skills, .contact {
+                padding: 3rem 1rem;
+            }
+
+            .service-card, .portfolio-item, .testimonial-card, .why-card, .skill-item {
+                padding: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .footer-content {
+                padding: 2rem 1rem;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+
+            .social-links a {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        /* ===== Scroll to Top Button ===== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .scroll-to-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home" data-key="nav-home">الرئيسية</a></li>
+                <li><a href="#about" data-key="nav-about">من أنا</a></li>
+                <li><a href="#services" data-key="nav-services">الخدمات</a></li>
+                <li><a href="#skills" data-key="nav-skills">المهارات</a></li>
+                <li><a href="#contact" data-key="nav-contact">التواصل</a></li>
+            </ul>
+            <div class="language-toggle">
+                <div class="lang-option active" data-lang="ar">عربي</div>
+                <div class="lang-option" data-lang="en">EN</div>
+            </div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <div class="hero-text" data-aos="fade-up">
+                <h1><span id="typed-text"></span></h1>
+                <p style="font-size: 1.4rem;" data-key="hero-subtitle">مبرمج ومطور مواقع ويب احترافي من الجزائر</p>
+                <p style="font-size: 1.1rem; color: #8888a0;" data-key="hero-description">أقدّم حلول برمجية عصرية وسريعة وآمنة لتحويل أفكارك إلى واقع رقمي</p>
+                <div class="hero-buttons">
+                    <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-primary" data-key="hero-cta-primary">اطلب خدمتك الآن</a>
+                    <a href="#contact" class="btn btn-secondary" data-key="hero-cta-secondary">تواصل معي</a>
+                </div>
+            </div>
+
+            <div class="hero-image" data-aos="fade-left">
+                <div class="profile-image-container">
+                    <div style="width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: rgba(255,255,255,0.8); font-size: 4rem;">
+                        <i class="fas fa-code" style="margin-bottom: 1rem; animation: pulse 2s infinite;"></i>
+                        <i class="fas fa-laptop-code" style="animation: pulse 2s infinite 0.5s;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title" data-aos="fade-up" data-key="about-title">من أنا؟</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-key="about-subtitle">تعرف على خلفيتي ومسيرتي المهنية</p>
+
+        <div class="about-content">
+            <div data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=300&fit=crop&auto=format&q=80" alt="مبرمج يعمل على الكود" style="width: 100%; height: 300px; object-fit: cover; border-radius: 15px;">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h3 data-key="about-name">حيدر سعودي</h3>
+                <p data-key="about-para1">
+                    اسمي حيدر سعودي، مبرمج جزائري شغوف بتطوير الويب. أعمل على تصميم وبرمجة مواقع احترافية باستخدام أحدث التقنيات، مع التركيز على الجودة وتجربة المستخدم.
+                </p>
+                <p data-key="about-para2">
+                    أسعى لمساعدة الأفراد وأصحاب المشاريع على تحويل أفكارهم إلى مواقع حقيقية وناجحة. أؤمن بأن التصميم الجيد والكود النظيف هما أساس أي مشروع ويب ناجح.
+                </p>
+
+                <div class="info-box">
+                    <h3 data-key="about-info-title">المعلومات الشخصية</h3>
+                    <p><strong data-key="about-info-name-label">الاسم:</strong> <span data-key="about-info-name">حيدر سعودي</span></p>
+                    <p><strong data-key="about-info-country-label">البلد:</strong> <span data-key="about-info-country">الجزائر</span></p>
+                    <p><strong data-key="about-info-email-label">البريد الإلكتروني:</strong> <span data-key="about-info-email">haidersaoudi12@gmail.com</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-key="services-title">الخدمات</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-key="services-subtitle">أفضل الحلول البرمجية المتخصصة لموقعك</p>
+
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 data-key="service-1-title">تصميم وبرمجة مواقع</h3>
+                    <p data-key="service-1-desc">بناء مواقع احترافية باستخدام HTML / CSS / JavaScript بأعلى معايير الجودة</p>
+                    <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;" data-key="service-cta">اطلب على خمسات</a>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" style="animation-delay: 0.1s;">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 data-key="service-2-title">تطوير مواقع احترافية شاملة</h3>
+                    <p data-key="service-2-desc">مواقع متقدمة بأحدث الأطر والتقنيات</p>
+                    <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;" data-key="service-cta">اطلب على خمسات</a>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" style="animation-delay: 0.2s;">
+                    <div class="service-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3 data-key="service-3-title">إصلاح الأخطاء البرمجية</h3>
+                    <p data-key="service-3-desc">تحديد ومعالجة جميع الأخطاء والمشاكل في موقعك</p>
+                    <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;" data-key="service-cta">اطلب على خمسات</a>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" style="animation-delay: 0.3s;">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 data-key="service-4-title">تحسين السرعة والأداء</h3>
+                    <p data-key="service-4-desc">استمتاع بأسرع وأفضل أداء لموقعك</p>
+                    <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;" data-key="service-cta">اطلب على خمسات</a>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" style="animation-delay: 0.4s;">
+                    <div class="service-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 data-key="service-5-title">صفحات هبوط محفزة دعائية</h3>
+                    <p data-key="service-5-desc">صفحات عالية التحويل للعملاء المحتملين</p>
+                    <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;" data-key="service-cta">اطلب على خمسات</a>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" style="animation-delay: 0.5s;">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-key="service-6-title">الصيانة والدعم المستمر</h3>
+                    <p data-key="service-6-desc">دعم 24/7 وحلول سريعة لأي مشاكل</p>
+                    <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;" data-key="service-cta">اطلب على خمسات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-key="testimonials-title">آراء العملاء</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-key="testimonials-subtitle">ما يقوله عملائي عن خدماتي</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p data-key="testimonial-1">"حيدر مبرمج ممتاز ومحترف. قام بتطوير موقعي بأعلى جودة وفي الموعد المحدد. أنصح بالتعامل معه."</p>
+                        <div class="client-info">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" alt="عميل 1">
+                            <div>
+                                <h4 data-key="client-1-name">أحمد محمد</h4>
+                                <span data-key="client-1-title">صاحب شركة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" style="animation-delay: 0.1s;">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p data-key="testimonial-2">"خدمة ممتازة وجودة عالية. حيدر يفهم متطلبات العميل ويقدم حلول مبتكرة."</p>
+                        <div class="client-info">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt="عميل 2">
+                            <div>
+                                <h4 data-key="client-2-name">فاطمة علي</h4>
+                                <span data-key="client-2-title">مصممة جرافيك</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" style="animation-delay: 0.2s;">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p data-key="testimonial-3">"تعاملت مع حيدر في عدة مشاريع وكان دائماً موثوقاً ومحترفاً. أعمل معه مرة أخرى."</p>
+                        <div class="client-info">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="عميل 3">
+                            <div>
+                                <h4 data-key="client-3-name">محمد سالم</h4>
+                                <span data-key="client-3-title">مدير مشاريع</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Me Section -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-key="why-title">لماذا تختارني؟</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-key="why-subtitle">مميزاتي التي تميزني عن الآخرين</p>
+
+            <div class="why-grid">
+                <div class="why-card" data-aos="fade-up">
+                    <i class="fas fa-clock"></i>
+                    <h3 data-key="why-1-title">الالتزام بالمواعيد</h3>
+                    <p data-key="why-1-desc">أسلم المشاريع في الموعد المحدد بدون تأخير</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" style="animation-delay: 0.1s;">
+                    <i class="fas fa-comments"></i>
+                    <h3 data-key="why-2-title">تواصل واضح وسريع</h3>
+                    <p data-key="why-2-desc">رد سريع وتواصل مستمر طوال المشروع</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" style="animation-delay: 0.2s;">
+                    <i class="fas fa-code"></i>
+                    <h3 data-key="why-3-title">كود نظيف وقابل للتطوير</h3>
+                    <p data-key="why-3-desc">كود منظم وموثق يسهل تطويره مستقبلاً</p>
+                </div>
+
+                <div class="why-card" data-aos="fade-up" style="animation-delay: 0.3s;">
+                    <i class="fas fa-headset"></i>
+                    <h3 data-key="why-4-title">دعم بعد التسليم</h3>
+                    <p data-key="why-4-desc">دعم مستمر وتعديلات مجانية بعد التسليم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2 class="section-title" data-aos="fade-up">مهاراتي</h2>
+        <p class="section-subtitle" data-aos="fade-up">التقنيات والأدوات التي أتقنها</p>
+        
+        <div class="skills-grid">
+            <div class="skill-item" data-aos="fade-up">
+                <h3>HTML</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" style="animation-delay: 0.1s;">
+                <h3>CSS</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" style="animation-delay: 0.2s;">
+                <h3>JavaScript</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" style="animation-delay: 0.3s;">
+                <h3>Bootstrap</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" style="animation-delay: 0.4s;">
+                <h3>Tailwind</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" style="animation-delay: 0.5s;">
+                <h3>Git & GitHub</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-key="contact-title">تواصل معي</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-key="contact-subtitle">لا تتردد في التواصل بأي استفسار أو طلب</p>
+
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="contact-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <h3 data-key="contact-name-label">الاسم</h3>
+                            <p data-key="contact-name">حيدر سعودي</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3 data-key="contact-location-label">الموقع</h3>
+                            <p data-key="contact-location">الجزائر</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3 data-key="contact-email-label">البريد الإلكتروني</h3>
+                            <p><a href="mailto:haidersaoudi12@gmail.com" style="color: var(--primary-color);" data-key="contact-email">haidersaoudi12@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <h3 data-key="contact-store-label">المتجر الإلكتروني</h3>
+                            <p><a href="https://khamsat.com/user/hyperion_code" target="_blank" style="color: var(--primary-color);" data-key="contact-store">خمسات</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-cta" data-aos="fade-left">
+                    <h3 data-key="contact-cta-title">دعنا نعمل معًا!</h3>
+                    <p data-key="contact-cta-desc">أنا مستعد لمساعدتك في تحويل أفكارك إلى واقع رقمي. تواصل معي الآن.</p>
+                    <div class="cta-buttons">
+                        <a href="mailto:haidersaoudi12@gmail.com" class="btn btn-primary" data-key="contact-btn-email">إرسال بريد إلكتروني</a>
+                        <a href="https://khamsat.com/user/hyperion_code" target="_blank" class="btn btn-secondary" data-key="contact-btn-khamsat">اطلب على خمسات</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Hyperion-Code/61586971183120/" title="Facebook" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 data-key="footer-name">حيدر سعودي</h3>
+            <p data-key="footer-desc">مبرمج ومطور مواقع احترافي من الجزائر</p>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/people/Hyperion-Code/61586971183120/" title="Facebook" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" title="Twitter" target="_blank">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" title="LinkedIn" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" title="GitHub" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+
+            <p style="margin-top: 2rem; border-top: 1px solid rgba(102, 126, 234, 0.2); padding-top: 2rem;" data-key="footer-copyright">
+                جميع الحقوق محفوظة © 2026 - حيدر سعودي | تصميم وتطوير احترافي
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- Tidio Chatbot (Free AI Assistant) -->
+    <!-- Note: Replace 'YOUR_TIDIO_ID' with your actual Tidio ID from https://www.tidio.com/ -->
+    <script src="//code.tidio.co/YOUR_TIDIO_ID.js" async></script>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to Top Button
+        const scrollToTopBtn = document.querySelector('.scroll-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Menu Toggle for Mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: '#667eea'
+                },
+                shape: {
+                    type: 'circle',
+                    stroke: {
+                        width: 0,
+                        color: '#000000'
+                    },
+                    polygon: {
+                        nb_sides: 5
+                    }
+                },
+                opacity: {
+                    value: 0.5,
+                    random: false,
+                    anim: {
+                        enable: false,
+                        speed: 1,
+                        opacity_min: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: {
+                        enable: false,
+                        speed: 40,
+                        size_min: 0.1,
+                        sync: false
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#667eea',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 6,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false,
+                    attract: {
+                        enable: false,
+                        rotateX: 600,
+                        rotateY: 1200
+                    }
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'repulse'
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: 'push'
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 400,
+                        line_linked: {
+                            opacity: 1
+                        }
+                    },
+                    bubble: {
+                        distance: 400,
+                        size: 40,
+                        duration: 2,
+                        opacity: 8,
+                        speed: 3
+                    },
+                    repulse: {
+                        distance: 200,
+                        duration: 0.4
+                    },
+                    push: {
+                        particles_nb: 4
+                    },
+                    remove: {
+                        particles_nb: 2
+                    }
+                }
+            },
+            retina_detect: true
+        });
+
+        // Initialize Typed.js
+        const typed = new Typed('#typed-text', {
+            strings: [
+                'مرحبًا، أنا حيدر سعودي',
+                'مبرمج ومطور مواقع ويب',
+                'أحول أفكارك إلى واقع رقمي',
+                'خدمات برمجية احترافية'
+            ],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            startDelay: 1000,
+            loop: true,
+            showCursor: true,
+            cursorChar: '|'
+        });
+
+        // Animate progress bars on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach((bar, index) => {
+                        setTimeout(() => {
+                            bar.style.animation = 'fillProgress 2s ease-out forwards';
+                        }, index * 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        const skillsSection = document.getElementById('skills');
+        if (skillsSection) {
+            observer.observe(skillsSection);
+        }
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+
+        // Add smooth reveal animations
+        const revealElements = document.querySelectorAll('.service-card, .portfolio-item, .testimonial-card, .why-card, .skill-item');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            revealObserver.observe(el);
+        });
+
+        // Language Toggle Functionality
+        const languageToggle = document.querySelector('.language-toggle');
+        const langOptions = document.querySelectorAll('.lang-option');
+        const htmlElement = document.documentElement;
+
+        // Translation objects
+        const translations = {
+            ar: {
+                // Navigation
+                'nav-home': 'الرئيسية',
+                'nav-about': 'من أنا',
+                'nav-services': 'الخدمات',
+                'nav-skills': 'المهارات',
+                'nav-contact': 'التواصل',
+
+                // Hero Section
+                'hero-subtitle': 'مبرمج ومطور مواقع ويب احترافي من الجزائر',
+                'hero-description': 'أقدّم حلول برمجية عصرية وسريعة وآمنة لتحويل أفكارك إلى واقع رقمي',
+                'hero-cta-primary': 'اطلب خدمتك الآن',
+                'hero-cta-secondary': 'تواصل معي',
+
+                // About Section
+                'about-title': 'من أنا؟',
+                'about-subtitle': 'تعرف على خلفيتي ومسيرتي المهنية',
+                'about-name': 'حيدر سعودي',
+                'about-para1': 'اسمي حيدر سعودي، مبرمج جزائري شغوف بتطوير الويب. أعمل على تصميم وبرمجة مواقع احترافية باستخدام أحدث التقنيات، مع التركيز على الجودة وتجربة المستخدم.',
+                'about-para2': 'أسعى لمساعدة الأفراد وأصحاب المشاريع على تحويل أفكارهم إلى مواقع حقيقية وناجحة. أؤمن بأن التصميم الجيد والكود النظيف هما أساس أي مشروع ويب ناجح.',
+                'about-info-title': 'المعلومات الشخصية',
+                'about-info-name-label': 'الاسم:',
+                'about-info-name': 'حيدر سعودي',
+                'about-info-country-label': 'البلد:',
+                'about-info-country': 'الجزائر',
+                'about-info-email-label': 'البريد الإلكتروني:',
+                'about-info-email': 'haidersaoudi12@gmail.com',
+
+                // Services Section
+                'services-title': 'الخدمات',
+                'services-subtitle': 'أفضل الحلول البرمجية المتخصصة لموقعك',
+                'service-1-title': 'تصميم وبرمجة مواقع',
+                'service-1-desc': 'بناء مواقع احترافية باستخدام HTML / CSS / JavaScript بأعلى معايير الجودة',
+                'service-2-title': 'تطوير مواقع احترافية شاملة',
+                'service-2-desc': 'مواقع متقدمة بأحدث الأطر والتقنيات',
+                'service-3-title': 'إصلاح الأخطاء البرمجية',
+                'service-3-desc': 'تحديد ومعالجة جميع الأخطاء والمشاكل في موقعك',
+                'service-4-title': 'تحسين السرعة والأداء',
+                'service-4-desc': 'استمتاع بأسرع وأفضل أداء لموقعك',
+                'service-5-title': 'صفحات هبوط محفزة دعائية',
+                'service-5-desc': 'صفحات عالية التحويل للعملاء المحتملين',
+                'service-6-title': 'الصيانة والدعم المستمر',
+                'service-6-desc': 'دعم 24/7 وحلول سريعة لأي مشاكل',
+                'service-cta': 'اطلب على خمسات',
+
+                // Testimonials Section
+                'testimonials-title': 'آراء العملاء',
+                'testimonials-subtitle': 'ما يقوله عملائي عن خدماتي',
+                'testimonial-1': 'حيدر مبرمج ممتاز ومحترف. قام بتطوير موقعي بأعلى جودة وفي الموعد المحدد. أنصح بالتعامل معه.',
+                'client-1-name': 'أحمد محمد',
+                'client-1-title': 'صاحب شركة',
+                'testimonial-2': 'خدمة ممتازة وجودة عالية. حيدر يفهم متطلبات العميل ويقدم حلول مبتكرة.',
+                'client-2-name': 'فاطمة علي',
+                'client-2-title': 'مصممة جرافيك',
+                'testimonial-3': 'تعاملت مع حيدر في عدة مشاريع وكان دائماً موثوقاً ومحترفاً. أعمل معه مرة أخرى.',
+                'client-3-name': 'محمد سالم',
+                'client-3-title': 'مدير مشاريع',
+
+                // Why Choose Me Section
+                'why-title': 'لماذا تختارني؟',
+                'why-subtitle': 'مميزاتي التي تميزني عن الآخرين',
+                'why-1-title': 'الالتزام بالمواعيد',
+                'why-1-desc': 'أسلم المشاريع في الموعد المحدد بدون تأخير',
+                'why-2-title': 'تواصل واضح وسريع',
+                'why-2-desc': 'رد سريع وتواصل مستمر طوال المشروع',
+                'why-3-title': 'كود نظيف وقابل للتطوير',
+                'why-3-desc': 'كود منظم وموثق يسهل تطويره مستقبلاً',
+                'why-4-title': 'دعم بعد التسليم',
+                'why-4-desc': 'دعم مستمر وتعديلات مجانية بعد التسليم',
+
+                // Contact Section
+                'contact-title': 'تواصل معي',
+                'contact-subtitle': 'لا تتردد في التواصل بأي استفسار أو طلب',
+                'contact-name-label': 'الاسم',
+                'contact-name': 'حيدر سعودي',
+                'contact-location-label': 'الموقع',
+                'contact-location': 'الجزائر',
+                'contact-email-label': 'البريد الإلكتروني',
+                'contact-email': 'haidersaoudi12@gmail.com',
+                'contact-store-label': 'المتجر الإلكتروني',
+                'contact-store': 'خمسات',
+                'contact-cta-title': 'دعنا نعمل معًا!',
+                'contact-cta-desc': 'أنا مستعد لمساعدتك في تحويل أفكارك إلى واقع رقمي. تواصل معي الآن.',
+                'contact-btn-email': 'إرسال بريد إلكتروني',
+                'contact-btn-khamsat': 'اطلب على خمسات',
+
+                // Footer
+                'footer-name': 'حيدر سعودي',
+                'footer-desc': 'مبرمج ومطور مواقع احترافي من الجزائر',
+                'footer-copyright': 'جميع الحقوق محفوظة © 2026 - حيدر سعودي | تصميم وتطوير احترافي'
+            },
+            en: {
+                // Navigation
+                'nav-home': 'Home',
+                'nav-about': 'About',
+                'nav-services': 'Services',
+                'nav-skills': 'Skills',
+                'nav-contact': 'Contact',
+
+                // Hero Section
+                'hero-subtitle': 'Professional Web Developer & Programmer from Algeria',
+                'hero-description': 'I provide modern, fast, and secure programming solutions to transform your ideas into digital reality',
+                'hero-cta-primary': 'Order Your Service Now',
+                'hero-cta-secondary': 'Contact Me',
+
+                // About Section
+                'about-title': 'Who Am I?',
+                'about-subtitle': 'Learn about my background and professional journey',
+                'about-name': 'Haider Saoudi',
+                'about-para1': 'My name is Haider Saoudi, an Algerian programmer passionate about web development. I work on designing and programming professional websites using the latest technologies, with a focus on quality and user experience.',
+                'about-para2': 'I strive to help individuals and project owners transform their ideas into real and successful websites. I believe that good design and clean code are the foundation of any successful web project.',
+                'about-info-title': 'Personal Information',
+                'about-info-name-label': 'Name:',
+                'about-info-name': 'Haider Saoudi',
+                'about-info-country-label': 'Country:',
+                'about-info-country': 'Algeria',
+                'about-info-email-label': 'Email:',
+                'about-info-email': 'haidersaoudi12@gmail.com',
+
+                // Services Section
+                'services-title': 'Services',
+                'services-subtitle': 'Best specialized programming solutions for your website',
+                'service-1-title': 'Website Design & Programming',
+                'service-1-desc': 'Building professional websites using HTML / CSS / JavaScript with the highest quality standards',
+                'service-2-title': 'Comprehensive Professional Website Development',
+                'service-2-desc': 'Advanced websites with the latest frameworks and technologies',
+                'service-3-title': 'Bug Fixing',
+                'service-3-desc': 'Identifying and resolving all errors and problems in your website',
+                'service-4-title': 'Speed & Performance Optimization',
+                'service-4-desc': 'Enjoy the fastest and best performance for your website',
+                'service-5-title': 'High-Conversion Landing Pages',
+                'service-5-desc': 'High-conversion pages for potential customers',
+                'service-6-title': 'Ongoing Maintenance & Support',
+                'service-6-desc': '24/7 support and quick solutions for any problems',
+                'service-cta': 'Order on Khamsat',
+
+                // Testimonials Section
+                'testimonials-title': 'Client Reviews',
+                'testimonials-subtitle': 'What my clients say about my services',
+                'testimonial-1': 'Haider is an excellent and professional programmer. He developed my website with the highest quality and on time. I recommend dealing with him.',
+                'client-1-name': 'Ahmed Mohamed',
+                'client-1-title': 'Company Owner',
+                'testimonial-2': 'Excellent service and high quality. Haider understands client requirements and provides innovative solutions.',
+                'client-2-name': 'Fatima Ali',
+                'client-2-title': 'Graphic Designer',
+                'testimonial-3': 'I worked with Haider on several projects and he was always reliable and professional. I will work with him again.',
+                'client-3-name': 'Mohamed Salem',
+                'client-3-title': 'Project Manager',
+
+                // Why Choose Me Section
+                'why-title': 'Why Choose Me?',
+                'why-subtitle': 'Features that distinguish me from others',
+                'why-1-title': 'Commitment to Deadlines',
+                'why-1-desc': 'I deliver projects on the specified date without delay',
+                'why-2-title': 'Clear and Fast Communication',
+                'why-2-desc': 'Quick response and continuous communication throughout the project',
+                'why-3-title': 'Clean and Scalable Code',
+                'why-3-desc': 'Organized and documented code that is easy to develop in the future',
+                'why-4-title': 'Post-Delivery Support',
+                'why-4-desc': 'Continuous support and free modifications after delivery',
+
+                // Contact Section
+                'contact-title': 'Contact Me',
+                'contact-subtitle': 'Do not hesitate to contact me with any inquiry or request',
+                'contact-name-label': 'Name',
+                'contact-name': 'Haider Saoudi',
+                'contact-location-label': 'Location',
+                'contact-location': 'Algeria',
+                'contact-email-label': 'Email',
+                'contact-email': 'haidersaoudi12@gmail.com',
+                'contact-store-label': 'Online Store',
+                'contact-store': 'Khamsat',
+                'contact-cta-title': 'Let\'s Work Together!',
+                'contact-cta-desc': 'I am ready to help you transform your ideas into digital reality. Contact me now.',
+                'contact-btn-email': 'Send Email',
+                'contact-btn-khamsat': 'Order on Khamsat',
+
+                // Footer
+                'footer-name': 'Haider Saoudi',
+                'footer-desc': 'Professional Web Developer & Programmer from Algeria',
+                'footer-copyright': 'All rights reserved © 2026 - Haider Saoudi | Professional Design & Development'
+            }
+        };
+
+        // Function to switch language
+        function switchLanguage(lang) {
+            // Update active language button
+            langOptions.forEach(option => {
+                option.classList.toggle('active', option.getAttribute('data-lang') === lang);
+            });
+
+            // Update HTML direction
+            htmlElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            htmlElement.setAttribute('lang', lang);
+
+            // Update navigation text
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Store language preference
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // Initialize language toggle
+        langOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const selectedLang = option.getAttribute('data-lang');
+                switchLanguage(selectedLang);
+            });
+        });
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('preferred-language') || 'ar';
+        switchLanguage(savedLang);
+
+    </script>
+</body>
+</html>
